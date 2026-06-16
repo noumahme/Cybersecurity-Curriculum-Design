@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+ body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fff}
+ #info{position:fixed;top:8px;left:8px;max-width:46%;background:#111;color:#fff;
+   padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.35;opacity:.94;display:none}
+ #title{position:fixed;top:8px;right:8px;background:#1f77b4;color:#fff;padding:6px 10px;
+   border-radius:6px;font-size:13px;font-weight:600}
+ svg{width:100vw;height:100vh;display:block}
+ .edge{stroke-opacity:.45}
+ .node circle{cursor:pointer;stroke:#fff;stroke-width:1.2}
+ .node text{font-size:9px;fill:#333;pointer-events:none}
+</style></head><body>
+<div id="title">K0674 &mdash; 43 attached</div>
+<div id="info"></div>
+<svg id="c"></svg>
+<script>
+const data = [{"id": "K0674", "text": "Knowledge of computer networking protocols", "sim": 1.0, "seed": true}, {"id": "T1517", "text": "Deliver training courses", "sim": 0.5480777621269226, "seed": false}, {"id": "K0470", "text": "Knowledge of Internet and routing protocols", "sim": 0.8909236192703247, "seed": false}, {"id": "S0221", "text": "Skill in extracting information from packet captures", "sim": 0.7429094910621643, "seed": false}, {"id": "S0521", "text": "Skill in integrating information", "sim": 0.6578415036201477, "seed": false}, {"id": "T1670", "text": "Conduct on-net activities", "sim": 0.5883968472480774, "seed": false}, {"id": "K1193", "text": "Knowledge of packet analysis tools and techniques", "sim": 0.7981987595558167, "seed": false}, {"id": "S0911", "text": "Skill in performing data queries", "sim": 0.6633379459381104, "seed": false}, {"id": "S0913", "text": "Skill in performing link analysis", "sim": 0.6989108920097351, "seed": false}, {"id": "K0782", "text": "Knowledge of web service protocols", "sim": 0.8455492258071899, "seed": false}, {"id": "T0512", "text": "Perform interoperability testing on systems exchanging electronic information with other systems", "sim": 0.6381511092185974, "seed": false}, {"id": "T1281", "text": "Convert workflow charts and diagrams into coded computer language instructions", "sim": 0.5917952060699463, "seed": false}, {"id": "K0159", "text": "Knowledge of Voice over IP (VoIP)", "sim": 0.7895201444625854, "seed": false}, {"id": "K0750", "text": "Knowledge of query languages", "sim": 0.7422949075698853, "seed": false}, {"id": "K0867", "text": "Knowledge of database application programming interfaces (APIs)", "sim": 0.7143428325653076, "seed": false}, {"id": "K1146", "text": "Knowledge of data gathering tools and techniques", "sim": 0.7514477968215942, "seed": false}, {"id": "K1233", "text": "Knowledge of UNIX scripts", "sim": 0.6878010034561157, "seed": false}, {"id": "S0478", "text": "Skill in providing customer support", "sim": 0.6093283891677856, "seed": false}, {"id": "S0662", "text": "Skill in managing servers", "sim": 0.6905211210250854, "seed": false}, {"id": "S0819", "text": "Skill in caching data", "sim": 0.6291964650154114, "seed": false}, {"id": "S0897", "text": "Skill in retrieving data", "sim": 0.662279486656189, "seed": false}, {"id": "T1231", "text": "Maintain information exchanges through publish, subscribe, and alert functions", "sim": 0.6242961287498474, "seed": false}, {"id": "T1445", "text": "Conduct hypothesis testing", "sim": 0.5296869277954102, "seed": false}, {"id": "T1571", "text": "Establish systems and equipment access protocols", "sim": 0.7173212766647339, "seed": false}, {"id": "S0794", "text": "Skill in establishing timelines", "sim": 0.6061992049217224, "seed": false}, {"id": "T1742", "text": "Select collaboration platforms", "sim": 0.5828578472137451, "seed": false}, {"id": "K1089", "text": "Knowledge of protocol analyzer tools and techniques", "sim": 0.80845046043396, "seed": false}, {"id": "S0386", "text": "Skill in communicating verbally", "sim": 0.6025583148002625, "seed": false}, {"id": "S0387", "text": "Skill in communicating in writing", "sim": 0.5872744917869568, "seed": false}, {"id": "S0391", "text": "Skill in creating technical documentation", "sim": 0.6152379512786865, "seed": false}, {"id": "S0824", "text": "Skill in communicating with customers", "sim": 0.6323716044425964, "seed": false}, {"id": "S0584", "text": "Skill in configuring network devices", "sim": 0.7684053182601929, "seed": false}, {"id": "S0585", "text": "Skill in installing network devices", "sim": 0.7369703650474548, "seed": false}, {"id": "S0650", "text": "Skill in writing scripts", "sim": 0.5654675960540771, "seed": false}, {"id": "S0741", "text": "Skill in administering servers", "sim": 0.6799550652503967, "seed": false}, {"id": "K0953", "text": "Knowledge of data mining tools and techniques", "sim": 0.7281882762908936, "seed": false}, {"id": "K0807", "text": "Knowledge of web mail tools and techniques", "sim": 0.7341938018798828, "seed": false}, {"id": "K0979", "text": "Knowledge of information searching tools and techniques", "sim": 0.7482723593711853, "seed": false}, {"id": "K0712", "text": "Knowledge of Local Area Networks (LAN)", "sim": 0.87959885597229, "seed": false}, {"id": "K1049", "text": "Knowledge of routing protocols", "sim": 0.8872079849243164, "seed": false}, {"id": "K0793", "text": "Knowledge of file extensions", "sim": 0.6497323513031006, "seed": false}, {"id": "S0610", "text": "Skill in communicating effectively", "sim": 0.6185928583145142, "seed": false}, {"id": "K0787", "text": "Knowledge of computer peripherals", "sim": 0.7817723155021667, "seed": false}, {"id": "K1201", "text": "Knowledge of programming languages", "sim": 0.7716082334518433, "seed": false}];
+const svg = document.getElementById('c');
+const W = window.innerWidth, H = window.innerHeight, cx=W/2, cy=H/2;
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+const info = document.getElementById('info');
+const seed = data.find(d=>d.seed);
+const members = data.filter(d=>!d.seed).sort((a,b)=>b.sim-a.sim);
+const maxR = Math.min(W,H)*0.46, minR = Math.min(W,H)*0.12;
+// similarity range for color/length
+const sims = members.map(m=>m.sim);
+const lo = Math.min(...sims), hi = Math.max(...sims);
+const norm = s => (hi>lo)?(s-lo)/(hi-lo):1;
+function color(s){const t=norm(s);const r=Math.round(220-180*t),g=Math.round(80+90*t),b=Math.round(80+100*t);return `rgb(${r},${g},${b})`;}
+let edgesHTML='', nodesHTML='';
+members.forEach((m,i)=>{
+  const ang = (i/members.length)*2*Math.PI - Math.PI/2;
+  const rad = maxR - (maxR-minR)*norm(m.sim);     // higher sim -> closer to center
+  const x = cx + rad*Math.cos(ang), y = cy + rad*Math.sin(ang);
+  m._x=x; m._y=y;
+  edgesHTML += `<line class="edge" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${color(m.sim)}" stroke-width="${0.6+2.2*norm(m.sim)}"/>`;
+});
+members.forEach(m=>{
+  nodesHTML += `<g class="node"><circle cx="${m._x}" cy="${m._y}" r="${4+5*norm(m.sim)}" fill="${color(m.sim)}"
+     data-t="${encodeURIComponent(m.text)}" data-i="${m.id}" data-s="${m.sim.toFixed(3)}"></circle></g>`;
+});
+// seed in center
+nodesHTML += `<g class="node"><circle cx="${cx}" cy="${cy}" r="13" fill="#1f77b4"
+   data-t="${encodeURIComponent(seed.text)}" data-i="${seed.id}" data-s="1.000"></circle>
+   <text x="${cx+15}" y="${cy+4}">${seed.id}</text></g>`;
+svg.innerHTML = edgesHTML + nodesHTML;
+svg.querySelectorAll('circle').forEach(c=>{
+  c.addEventListener('mouseenter',e=>{
+    info.style.display='block';
+    info.innerHTML = `<b>${c.dataset.i}</b> (sim ${c.dataset.s})<br>${decodeURIComponent(c.dataset.t)}`;
+  });
+  c.addEventListener('mouseleave',()=>{info.style.display='none';});
+});
+</script></body></html>

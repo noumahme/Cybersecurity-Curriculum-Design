@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+ body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fff}
+ #info{position:fixed;top:8px;left:8px;max-width:46%;background:#111;color:#fff;
+   padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.35;opacity:.94;display:none}
+ #title{position:fixed;top:8px;right:8px;background:#1f77b4;color:#fff;padding:6px 10px;
+   border-radius:6px;font-size:13px;font-weight:600}
+ svg{width:100vw;height:100vh;display:block}
+ .edge{stroke-opacity:.45}
+ .node circle{cursor:pointer;stroke:#fff;stroke-width:1.2}
+ .node text{font-size:9px;fill:#333;pointer-events:none}
+</style></head><body>
+<div id="title">K0684 &mdash; 22 attached</div>
+<div id="info"></div>
+<svg id="c"></svg>
+<script>
+const data = [{"id": "K0684", "text": "Knowledge of cybersecurity threat characteristics", "sim": 1.0, "seed": true}, {"id": "T1247", "text": "Develop computer environment cybersecurity plans and requirements", "sim": 0.7511341571807861, "seed": false}, {"id": "T1461", "text": "Determine cybersecurity position requirements", "sim": 0.7174022197723389, "seed": false}, {"id": "T1466", "text": "Establish cybersecurity workforce readiness metrics", "sim": 0.7207580804824829, "seed": false}, {"id": "T1469", "text": "Develop cybersecurity workforce reporting requirements", "sim": 0.7147626876831055, "seed": false}, {"id": "T1497", "text": "Determine supply chain cybersecurity requirements", "sim": 0.7292470335960388, "seed": false}, {"id": "K1012", "text": "Knowledge of malware characteristics", "sim": 0.8509660363197327, "seed": false}, {"id": "T1782", "text": "Develop website characterizations", "sim": 0.6376011371612549, "seed": false}, {"id": "K0832", "text": "Knowledge of cyberattack characteristics", "sim": 0.8980700969696045, "seed": false}, {"id": "T1347", "text": "Detect cybersecurity attacks and intrusions", "sim": 0.7371136546134949, "seed": false}, {"id": "T1348", "text": "Distinguish between benign and potentially malicious cybersecurity attacks and intrusions", "sim": 0.7470930814743042, "seed": false}, {"id": "T1152", "text": "Develop cybersecurity designs for systems and networks that require processing of multiple data classification levels", "sim": 0.7259677052497864, "seed": false}, {"id": "S0852", "text": "Skill in performing cyber defense trend analysis", "sim": 0.7690485715866089, "seed": false}, {"id": "S0813", "text": "Skill in identifying cybersecurity issues in external connections", "sim": 0.8199858665466309, "seed": false}, {"id": "T1540", "text": "Develop organizational cybersecurity posture trend reports", "sim": 0.7182084918022156, "seed": false}, {"id": "T0845", "text": "Identify cyber threat tactics and methodologies", "sim": 0.7936320900917053, "seed": false}, {"id": "K0833", "text": "Knowledge of cyberattack actor characteristics", "sim": 0.8505789041519165, "seed": false}, {"id": "T1079", "text": "Develop cybersecurity risk profiles", "sim": 0.7816555500030518, "seed": false}, {"id": "K0845", "text": "Knowledge of cyber intrusion activity phases", "sim": 0.8011190891265869, "seed": false}, {"id": "K0809", "text": "Knowledge of digital forensics data characteristics", "sim": 0.7986091375350952, "seed": false}, {"id": "S0475", "text": "Skill in recognizing digital forensics data", "sim": 0.7131645679473877, "seed": false}, {"id": "K0825", "text": "Knowledge of threat vector characteristics", "sim": 0.8569017648696899, "seed": false}, {"id": "T1354", "text": "Identify system cybersecurity requirements", "sim": 0.8029870986938477, "seed": false}];
+const svg = document.getElementById('c');
+const W = window.innerWidth, H = window.innerHeight, cx=W/2, cy=H/2;
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+const info = document.getElementById('info');
+const seed = data.find(d=>d.seed);
+const members = data.filter(d=>!d.seed).sort((a,b)=>b.sim-a.sim);
+const maxR = Math.min(W,H)*0.46, minR = Math.min(W,H)*0.12;
+// similarity range for color/length
+const sims = members.map(m=>m.sim);
+const lo = Math.min(...sims), hi = Math.max(...sims);
+const norm = s => (hi>lo)?(s-lo)/(hi-lo):1;
+function color(s){const t=norm(s);const r=Math.round(220-180*t),g=Math.round(80+90*t),b=Math.round(80+100*t);return `rgb(${r},${g},${b})`;}
+let edgesHTML='', nodesHTML='';
+members.forEach((m,i)=>{
+  const ang = (i/members.length)*2*Math.PI - Math.PI/2;
+  const rad = maxR - (maxR-minR)*norm(m.sim);     // higher sim -> closer to center
+  const x = cx + rad*Math.cos(ang), y = cy + rad*Math.sin(ang);
+  m._x=x; m._y=y;
+  edgesHTML += `<line class="edge" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${color(m.sim)}" stroke-width="${0.6+2.2*norm(m.sim)}"/>`;
+});
+members.forEach(m=>{
+  nodesHTML += `<g class="node"><circle cx="${m._x}" cy="${m._y}" r="${4+5*norm(m.sim)}" fill="${color(m.sim)}"
+     data-t="${encodeURIComponent(m.text)}" data-i="${m.id}" data-s="${m.sim.toFixed(3)}"></circle></g>`;
+});
+// seed in center
+nodesHTML += `<g class="node"><circle cx="${cx}" cy="${cy}" r="13" fill="#1f77b4"
+   data-t="${encodeURIComponent(seed.text)}" data-i="${seed.id}" data-s="1.000"></circle>
+   <text x="${cx+15}" y="${cy+4}">${seed.id}</text></g>`;
+svg.innerHTML = edgesHTML + nodesHTML;
+svg.querySelectorAll('circle').forEach(c=>{
+  c.addEventListener('mouseenter',e=>{
+    info.style.display='block';
+    info.innerHTML = `<b>${c.dataset.i}</b> (sim ${c.dataset.s})<br>${decodeURIComponent(c.dataset.t)}`;
+  });
+  c.addEventListener('mouseleave',()=>{info.style.display='none';});
+});
+</script></body></html>

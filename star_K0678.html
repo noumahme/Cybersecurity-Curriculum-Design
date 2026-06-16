@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+ body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fff}
+ #info{position:fixed;top:8px;left:8px;max-width:46%;background:#111;color:#fff;
+   padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.35;opacity:.94;display:none}
+ #title{position:fixed;top:8px;right:8px;background:#1f77b4;color:#fff;padding:6px 10px;
+   border-radius:6px;font-size:13px;font-weight:600}
+ svg{width:100vw;height:100vh;display:block}
+ .edge{stroke-opacity:.45}
+ .node circle{cursor:pointer;stroke:#fff;stroke-width:1.2}
+ .node text{font-size:9px;fill:#333;pointer-events:none}
+</style></head><body>
+<div id="title">K0678 &mdash; 26 attached</div>
+<div id="info"></div>
+<svg id="c"></svg>
+<script>
+const data = [{"id": "K0678", "text": "Knowledge of privacy laws and regulations", "sim": 1.0, "seed": true}, {"id": "K1070", "text": "Document original condition of digital evidence", "sim": 0.9332977533340454, "seed": false}, {"id": "K1198", "text": "Knowledge of privacy and data security regulators", "sim": 0.8728322982788086, "seed": false}, {"id": "K1240", "text": "Knowlege of privacy laws and regulations", "sim": 0.9742352962493896, "seed": false}, {"id": "T0006", "text": "Advocate organization's official position in legal and legislative proceedings", "sim": 0.5999058485031128, "seed": false}, {"id": "T1189", "text": "Determine if contracts comply with funding, legal, and program requirements", "sim": 0.59922194480896, "seed": false}, {"id": "T1492", "text": "Integrate laws and regulations into policy", "sim": 0.6912614107131958, "seed": false}, {"id": "T1511", "text": "Identify alleged violations of law, regulations, policy, or guidance", "sim": 0.6747150421142578, "seed": false}, {"id": "T1546", "text": "Provide inspectors general, privacy officers, and oversight and compliance with legal analysis and decisions", "sim": 0.6674513220787048, "seed": false}, {"id": "T1599", "text": "Prepare legal documents", "sim": 0.6239534616470337, "seed": false}, {"id": "T1858", "text": "Serve as liaison to regulatory and accrediting bodies", "sim": 0.6109514236450195, "seed": false}, {"id": "T1859", "text": "Register databases with local privacy and data protection authorities", "sim": 0.6830043196678162, "seed": false}, {"id": "T1867", "text": "Oversee consumer information access rights", "sim": 0.6995477080345154, "seed": false}, {"id": "T1894", "text": "Determine if partner and business agreements address privacy requirements and responsibilities", "sim": 0.7250613570213318, "seed": false}, {"id": "T1895", "text": "Provide legal advice for business partner contracts", "sim": 0.5765337944030762, "seed": false}, {"id": "T1898", "text": "Determine if the organization's privacy program complies with federal and state privacy laws and regulations", "sim": 0.7798484563827515, "seed": false}, {"id": "T1816", "text": "Recommend subject matter experts who can assist in the investigation of complex or unusual situations", "sim": 0.5864610075950623, "seed": false}, {"id": "S0773", "text": "Skill in tracking services", "sim": 0.6690109968185425, "seed": false}, {"id": "T1632", "text": "Determine if collection products and services meet requirements", "sim": 0.6027929782867432, "seed": false}, {"id": "K0638", "text": "Translate collection requests for discipline-specific collection requirements", "sim": 0.5801678895950317, "seed": false}, {"id": "T1175", "text": "Determine if digital media chain or custody processes meet Federal Rules of Evidence requirements", "sim": 0.6519713401794434, "seed": false}, {"id": "S0414", "text": "Skill in evaluating laws", "sim": 0.6917111873626709, "seed": false}, {"id": "T1762", "text": "Modify collection requirements", "sim": 0.5185296535491943, "seed": false}, {"id": "K0800", "text": "Knowledge of evidence admissibility laws and regulations", "sim": 0.8326739072799683, "seed": false}, {"id": "K0962", "text": "Knowledge of targeting laws and regulations", "sim": 0.8227978348731995, "seed": false}, {"id": "K0667", "text": "Knowledge of contracts", "sim": 0.7457979321479797, "seed": false}, {"id": "T1904", "text": "Determine business partner requirements", "sim": 0.5714083313941956, "seed": false}];
+const svg = document.getElementById('c');
+const W = window.innerWidth, H = window.innerHeight, cx=W/2, cy=H/2;
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+const info = document.getElementById('info');
+const seed = data.find(d=>d.seed);
+const members = data.filter(d=>!d.seed).sort((a,b)=>b.sim-a.sim);
+const maxR = Math.min(W,H)*0.46, minR = Math.min(W,H)*0.12;
+// similarity range for color/length
+const sims = members.map(m=>m.sim);
+const lo = Math.min(...sims), hi = Math.max(...sims);
+const norm = s => (hi>lo)?(s-lo)/(hi-lo):1;
+function color(s){const t=norm(s);const r=Math.round(220-180*t),g=Math.round(80+90*t),b=Math.round(80+100*t);return `rgb(${r},${g},${b})`;}
+let edgesHTML='', nodesHTML='';
+members.forEach((m,i)=>{
+  const ang = (i/members.length)*2*Math.PI - Math.PI/2;
+  const rad = maxR - (maxR-minR)*norm(m.sim);     // higher sim -> closer to center
+  const x = cx + rad*Math.cos(ang), y = cy + rad*Math.sin(ang);
+  m._x=x; m._y=y;
+  edgesHTML += `<line class="edge" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${color(m.sim)}" stroke-width="${0.6+2.2*norm(m.sim)}"/>`;
+});
+members.forEach(m=>{
+  nodesHTML += `<g class="node"><circle cx="${m._x}" cy="${m._y}" r="${4+5*norm(m.sim)}" fill="${color(m.sim)}"
+     data-t="${encodeURIComponent(m.text)}" data-i="${m.id}" data-s="${m.sim.toFixed(3)}"></circle></g>`;
+});
+// seed in center
+nodesHTML += `<g class="node"><circle cx="${cx}" cy="${cy}" r="13" fill="#1f77b4"
+   data-t="${encodeURIComponent(seed.text)}" data-i="${seed.id}" data-s="1.000"></circle>
+   <text x="${cx+15}" y="${cy+4}">${seed.id}</text></g>`;
+svg.innerHTML = edgesHTML + nodesHTML;
+svg.querySelectorAll('circle').forEach(c=>{
+  c.addEventListener('mouseenter',e=>{
+    info.style.display='block';
+    info.innerHTML = `<b>${c.dataset.i}</b> (sim ${c.dataset.s})<br>${decodeURIComponent(c.dataset.t)}`;
+  });
+  c.addEventListener('mouseleave',()=>{info.style.display='none';});
+});
+</script></body></html>

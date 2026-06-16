@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+ body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fff}
+ #info{position:fixed;top:8px;left:8px;max-width:46%;background:#111;color:#fff;
+   padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.35;opacity:.94;display:none}
+ #title{position:fixed;top:8px;right:8px;background:#1f77b4;color:#fff;padding:6px 10px;
+   border-radius:6px;font-size:13px;font-weight:600}
+ svg{width:100vw;height:100vh;display:block}
+ .edge{stroke-opacity:.45}
+ .node circle{cursor:pointer;stroke:#fff;stroke-width:1.2}
+ .node text{font-size:9px;fill:#333;pointer-events:none}
+</style></head><body>
+<div id="title">K0676 &mdash; 22 attached</div>
+<div id="info"></div>
+<svg id="c"></svg>
+<script>
+const data = [{"id": "K0676", "text": "Knowledge of cybersecurity laws and regulations", "sim": 1.0, "seed": true}, {"id": "K1160", "text": "Knowledge of federal and state accreditation standards", "sim": 0.7243173122406006, "seed": false}, {"id": "T0220", "text": "Resolve conflicts in laws, regulations, policies, standards, or procedures", "sim": 0.5998215675354004, "seed": false}, {"id": "T0226", "text": "Serve on agency and interagency policy boards", "sim": 0.5169330835342407, "seed": false}, {"id": "T1014", "text": "Determine if security incidents require legal action", "sim": 0.6723410487174988, "seed": false}, {"id": "T1156", "text": "Develop awareness and training materials", "sim": 0.6140187382698059, "seed": false}, {"id": "T1447", "text": "Identify training requirements", "sim": 0.6432883143424988, "seed": false}, {"id": "T1464", "text": "Determine if cybersecurity workforce management policies and procedures comply with legal and organizational requirements", "sim": 0.7401966452598572, "seed": false}, {"id": "T1478", "text": "Determine cybersecurity career field qualification requirements", "sim": 0.7171990871429443, "seed": false}, {"id": "T1595", "text": "Coordinate training and education", "sim": 0.5779901742935181, "seed": false}, {"id": "K1129", "text": "Knowledge of cyber defense auditing laws and regulations", "sim": 0.8844500184059143, "seed": false}, {"id": "K1260", "text": "Knowledge of intelligence laws and regulations", "sim": 0.8475037813186646, "seed": false}, {"id": "K0893", "text": "Investigate suspicious activity and alleged digital crimes", "sim": 0.6369835734367371, "seed": false}, {"id": "K0908", "text": "Determine if security incidents are indicative of a violation of law that requires specific legal action", "sim": 0.6822000741958618, "seed": false}, {"id": "K0912", "text": "Identify elements of proof of cybersecurity crimes", "sim": 0.7310549020767212, "seed": false}, {"id": "K1083", "text": "Prosecute cybercrimes and fraud committed against people and property", "sim": 0.6516608595848083, "seed": false}, {"id": "T1411", "text": "Develop technical training curriculum and resources", "sim": 0.5661482214927673, "seed": false}, {"id": "K0819", "text": "Knowledge of import and export control laws and regulations", "sim": 0.8006842732429504, "seed": false}, {"id": "S0415", "text": "Skill in evaluating regulations", "sim": 0.7015194296836853, "seed": false}, {"id": "K0784", "text": "Knowledge of insider threat laws and regulations", "sim": 0.8566391468048096, "seed": false}, {"id": "K0892", "text": "Knowledge of cyber defense laws and regulations", "sim": 0.9482071995735168, "seed": false}, {"id": "K0963", "text": "Knowledge of exploitation laws and regulations", "sim": 0.8353952169418335, "seed": false}, {"id": "T1547", "text": "Determine compliance with cybersecurity policies and legal and regulatory requirements", "sim": 0.8056584000587463, "seed": false}];
+const svg = document.getElementById('c');
+const W = window.innerWidth, H = window.innerHeight, cx=W/2, cy=H/2;
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+const info = document.getElementById('info');
+const seed = data.find(d=>d.seed);
+const members = data.filter(d=>!d.seed).sort((a,b)=>b.sim-a.sim);
+const maxR = Math.min(W,H)*0.46, minR = Math.min(W,H)*0.12;
+// similarity range for color/length
+const sims = members.map(m=>m.sim);
+const lo = Math.min(...sims), hi = Math.max(...sims);
+const norm = s => (hi>lo)?(s-lo)/(hi-lo):1;
+function color(s){const t=norm(s);const r=Math.round(220-180*t),g=Math.round(80+90*t),b=Math.round(80+100*t);return `rgb(${r},${g},${b})`;}
+let edgesHTML='', nodesHTML='';
+members.forEach((m,i)=>{
+  const ang = (i/members.length)*2*Math.PI - Math.PI/2;
+  const rad = maxR - (maxR-minR)*norm(m.sim);     // higher sim -> closer to center
+  const x = cx + rad*Math.cos(ang), y = cy + rad*Math.sin(ang);
+  m._x=x; m._y=y;
+  edgesHTML += `<line class="edge" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${color(m.sim)}" stroke-width="${0.6+2.2*norm(m.sim)}"/>`;
+});
+members.forEach(m=>{
+  nodesHTML += `<g class="node"><circle cx="${m._x}" cy="${m._y}" r="${4+5*norm(m.sim)}" fill="${color(m.sim)}"
+     data-t="${encodeURIComponent(m.text)}" data-i="${m.id}" data-s="${m.sim.toFixed(3)}"></circle></g>`;
+});
+// seed in center
+nodesHTML += `<g class="node"><circle cx="${cx}" cy="${cy}" r="13" fill="#1f77b4"
+   data-t="${encodeURIComponent(seed.text)}" data-i="${seed.id}" data-s="1.000"></circle>
+   <text x="${cx+15}" y="${cy+4}">${seed.id}</text></g>`;
+svg.innerHTML = edgesHTML + nodesHTML;
+svg.querySelectorAll('circle').forEach(c=>{
+  c.addEventListener('mouseenter',e=>{
+    info.style.display='block';
+    info.innerHTML = `<b>${c.dataset.i}</b> (sim ${c.dataset.s})<br>${decodeURIComponent(c.dataset.t)}`;
+  });
+  c.addEventListener('mouseleave',()=>{info.style.display='none';});
+});
+</script></body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+ body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fff}
+ #info{position:fixed;top:8px;left:8px;max-width:46%;background:#111;color:#fff;
+   padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.35;opacity:.94;display:none}
+ #title{position:fixed;top:8px;right:8px;background:#1f77b4;color:#fff;padding:6px 10px;
+   border-radius:6px;font-size:13px;font-weight:600}
+ svg{width:100vw;height:100vh;display:block}
+ .edge{stroke-opacity:.45}
+ .node circle{cursor:pointer;stroke:#fff;stroke-width:1.2}
+ .node text{font-size:9px;fill:#333;pointer-events:none}
+</style></head><body>
+<div id="title">K0681 &mdash; 24 attached</div>
+<div id="info"></div>
+<svg id="c"></svg>
+<script>
+const data = [{"id": "K0681", "text": "Knowledge of privacy principles and practices", "sim": 1.0, "seed": true}, {"id": "K0651", "text": "Identify metadata anomalies", "sim": 0.7911642789840698, "seed": false}, {"id": "S0798", "text": "Skill in evaluating vendor privacy practices", "sim": 0.8069263696670532, "seed": false}, {"id": "T1860", "text": "Promote privacy awareness to management", "sim": 0.7349022030830383, "seed": false}, {"id": "T1861", "text": "Establish organizational Privacy Oversight Committee", "sim": 0.679642379283905, "seed": false}, {"id": "T1872", "text": "Deliver privacy awareness orientations", "sim": 0.7481484413146973, "seed": false}, {"id": "T1881", "text": "Develop a risk management and compliance framework for privacy", "sim": 0.7451426982879639, "seed": false}, {"id": "T1899", "text": "Identify organizational privacy compliance gaps", "sim": 0.7531328201293945, "seed": false}, {"id": "T1900", "text": "Correct organizational privacy compliance gaps", "sim": 0.7675526738166809, "seed": false}, {"id": "K0921", "text": "Knowledge of program protection plan (PPP) principles and practices", "sim": 0.7730593085289001, "seed": false}, {"id": "K1148", "text": "Knowledge of data manipulation principles and practices", "sim": 0.7555378675460815, "seed": false}, {"id": "K1149", "text": "Knowledge of data retrieval principles and practices", "sim": 0.7644551396369934, "seed": false}, {"id": "K0822", "text": "Knowledge of data concealment tools and techniques", "sim": 0.6951807737350464, "seed": false}, {"id": "K0824", "text": "Knowledge of steganography practices and principles", "sim": 0.7705297470092773, "seed": false}, {"id": "K0748", "text": "Knowledge of Privacy Impact Assessment (PIA) principles and practices", "sim": 0.8631112575531006, "seed": false}, {"id": "S0814", "text": "Skill in identifying privacy issues in partner interconnections", "sim": 0.7965052127838135, "seed": false}, {"id": "K0804", "text": "Knowledge of persistent data principles and practices", "sim": 0.7250121235847473, "seed": false}, {"id": "K1153", "text": "Knowledge of digital evidence handling principles and practices", "sim": 0.7771952152252197, "seed": false}, {"id": "K1120", "text": "Knowledge of Confidentiality, Integrity, Availability, Authenticity, and Non-repudiation (CIAAN) principles and practices", "sim": 0.7859764695167542, "seed": false}, {"id": "K0742", "text": "Knowledge of identity and access management (IAM) principles and practices", "sim": 0.8253533840179443, "seed": false}, {"id": "K0917", "text": "Knowledge of Personally Identifiable Information (PII) data security standards and best practices", "sim": 0.8109136819839478, "seed": false}, {"id": "K0919", "text": "Knowledge of Personal Health Information (PHI) data security standards and best practices", "sim": 0.7497027516365051, "seed": false}, {"id": "K0728", "text": "Knowledge of Confidentiality, Integrity and Availability (CIA) principles and practices", "sim": 0.8241640329360962, "seed": false}, {"id": "K0729", "text": "Knowledge of non-repudiation principles and practices", "sim": 0.8012216687202454, "seed": false}, {"id": "K0685", "text": "Knowledge of access control principles and practices", "sim": 0.8861845135688782, "seed": false}];
+const svg = document.getElementById('c');
+const W = window.innerWidth, H = window.innerHeight, cx=W/2, cy=H/2;
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+const info = document.getElementById('info');
+const seed = data.find(d=>d.seed);
+const members = data.filter(d=>!d.seed).sort((a,b)=>b.sim-a.sim);
+const maxR = Math.min(W,H)*0.46, minR = Math.min(W,H)*0.12;
+// similarity range for color/length
+const sims = members.map(m=>m.sim);
+const lo = Math.min(...sims), hi = Math.max(...sims);
+const norm = s => (hi>lo)?(s-lo)/(hi-lo):1;
+function color(s){const t=norm(s);const r=Math.round(220-180*t),g=Math.round(80+90*t),b=Math.round(80+100*t);return `rgb(${r},${g},${b})`;}
+let edgesHTML='', nodesHTML='';
+members.forEach((m,i)=>{
+  const ang = (i/members.length)*2*Math.PI - Math.PI/2;
+  const rad = maxR - (maxR-minR)*norm(m.sim);     // higher sim -> closer to center
+  const x = cx + rad*Math.cos(ang), y = cy + rad*Math.sin(ang);
+  m._x=x; m._y=y;
+  edgesHTML += `<line class="edge" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${color(m.sim)}" stroke-width="${0.6+2.2*norm(m.sim)}"/>`;
+});
+members.forEach(m=>{
+  nodesHTML += `<g class="node"><circle cx="${m._x}" cy="${m._y}" r="${4+5*norm(m.sim)}" fill="${color(m.sim)}"
+     data-t="${encodeURIComponent(m.text)}" data-i="${m.id}" data-s="${m.sim.toFixed(3)}"></circle></g>`;
+});
+// seed in center
+nodesHTML += `<g class="node"><circle cx="${cx}" cy="${cy}" r="13" fill="#1f77b4"
+   data-t="${encodeURIComponent(seed.text)}" data-i="${seed.id}" data-s="1.000"></circle>
+   <text x="${cx+15}" y="${cy+4}">${seed.id}</text></g>`;
+svg.innerHTML = edgesHTML + nodesHTML;
+svg.querySelectorAll('circle').forEach(c=>{
+  c.addEventListener('mouseenter',e=>{
+    info.style.display='block';
+    info.innerHTML = `<b>${c.dataset.i}</b> (sim ${c.dataset.s})<br>${decodeURIComponent(c.dataset.t)}`;
+  });
+  c.addEventListener('mouseleave',()=>{info.style.display='none';});
+});
+</script></body></html>

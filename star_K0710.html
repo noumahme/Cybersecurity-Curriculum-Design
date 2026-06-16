@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+ body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fff}
+ #info{position:fixed;top:8px;left:8px;max-width:46%;background:#111;color:#fff;
+   padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.35;opacity:.94;display:none}
+ #title{position:fixed;top:8px;right:8px;background:#1f77b4;color:#fff;padding:6px 10px;
+   border-radius:6px;font-size:13px;font-weight:600}
+ svg{width:100vw;height:100vh;display:block}
+ .edge{stroke-opacity:.45}
+ .node circle{cursor:pointer;stroke:#fff;stroke-width:1.2}
+ .node text{font-size:9px;fill:#333;pointer-events:none}
+</style></head><body>
+<div id="title">K0710 &mdash; 44 attached</div>
+<div id="info"></div>
+<svg id="c"></svg>
+<script>
+const data = [{"id": "K0710", "text": "Knowledge of enterprise cybersecurity architecture principles and practices", "sim": 1.0, "seed": true}, {"id": "T1018", "text": "Identify in-process accounting requirements for Communications Security (COMSEC)", "sim": 0.6851070523262024, "seed": false}, {"id": "T1183", "text": "Determine if protection and detection capabilities are consistent with organization-level cybersecurity architecture", "sim": 0.7756581902503967, "seed": false}, {"id": "T1186", "text": "Establish enterprise information security architecture", "sim": 0.7897135019302368, "seed": false}, {"id": "T1226", "text": "Align cybersecurity priorities with organizational security strategy", "sim": 0.766759991645813, "seed": false}, {"id": "T1304", "text": "Recommend organizational cybersecurity resource allocations", "sim": 0.7315094470977783, "seed": false}, {"id": "T1328", "text": "Verify implementation of software, network, and system cybersecurity postures", "sim": 0.7600957751274109, "seed": false}, {"id": "T1483", "text": "Integrate cybersecurity workforce personnel into information systems life cycle development processes", "sim": 0.7525588870048523, "seed": false}, {"id": "T1864", "text": "Develop organizational information infrastructure", "sim": 0.6143321990966797, "seed": false}, {"id": "T1865", "text": "Implement organizational information infrastructure", "sim": 0.6312186121940613, "seed": false}, {"id": "S0508", "text": "Skill in managing enterprise-wide information", "sim": 0.7047345042228699, "seed": false}, {"id": "T1257", "text": "Recommend mitigation and remediation strategies for enterprise systems", "sim": 0.7196234464645386, "seed": false}, {"id": "S0383", "text": "Skill in analyzing an organization's enterprise information technology architecture", "sim": 0.800009548664093, "seed": false}, {"id": "S0853", "text": "Skill in performing cybersecurity architecture analysis", "sim": 0.862235963344574, "seed": false}, {"id": "S0880", "text": "Skill in performing security architecture analysis", "sim": 0.8151999115943909, "seed": false}, {"id": "T1010", "text": "Communicate enterprise information technology architecture", "sim": 0.7230663895606995, "seed": false}, {"id": "T1027", "text": "Integrate organizational goals and objectives into security architecture", "sim": 0.7641619443893433, "seed": false}, {"id": "T1082", "text": "Integrate software cybersecurity objectives into project plans and schedules", "sim": 0.7314640879631042, "seed": false}, {"id": "T1153", "text": "Integrate cybersecurity designs for systems and networks", "sim": 0.7497076392173767, "seed": false}, {"id": "T1168", "text": "Define acquisition life cycle cybersecurity architecture requirements", "sim": 0.7204491496086121, "seed": false}, {"id": "T1179", "text": "Determine if systems and architecture are consistent with cybersecurity architecture guidelines", "sim": 0.7843103408813477, "seed": false}, {"id": "T1203", "text": "Implement software development cybersecurity methodologies within centralized and decentralized environments across the enterprise", "sim": 0.7814821004867554, "seed": false}, {"id": "T1401", "text": "Integrate system development life cycle methodologies into development environment", "sim": 0.6183459758758545, "seed": false}, {"id": "T1426", "text": "Determine cybersecurity design and architecture effectiveness", "sim": 0.8060449957847595, "seed": false}, {"id": "T1434", "text": "Create cybersecurity architecture functional specifications", "sim": 0.7075201272964478, "seed": false}, {"id": "T1508", "text": "Plan cybersecurity architecture", "sim": 0.7828829884529114, "seed": false}, {"id": "T1521", "text": "Develop enterprise architecture", "sim": 0.7162117958068848, "seed": false}, {"id": "T1591", "text": "Address security architecture gaps", "sim": 0.7622687816619873, "seed": false}, {"id": "T1593", "text": "Identify cybersecurity gaps in enterprise architecture", "sim": 0.867786169052124, "seed": false}, {"id": "T1598", "text": "Assess the integration and alignment capabilities of enterprise components", "sim": 0.7046701908111572, "seed": false}, {"id": "T1504", "text": "Manage organizational knowledge repositories", "sim": 0.6450228691101074, "seed": false}, {"id": "K0733", "text": "Knowledge of information technology (IT) architecture models and frameworks", "sim": 0.8220674991607666, "seed": false}, {"id": "S0486", "text": "Skill in implementing enterprise key escrow systems", "sim": 0.7357831597328186, "seed": false}, {"id": "K1216", "text": "Knowledge of service-oriented security architecture practices and principles", "sim": 0.8707588911056519, "seed": false}, {"id": "T1077", "text": "Assess the organization's cybersecurity architecture", "sim": 0.7988353371620178, "seed": false}, {"id": "T1022", "text": "Review enterprise information technology (IT) goals and objectives", "sim": 0.5839580297470093, "seed": false}, {"id": "K0879", "text": "Knowledge of industry cybersecurity models and frameworks", "sim": 0.8649000525474548, "seed": false}, {"id": "K0766", "text": "Knowledge of data asset management principles and practices", "sim": 0.7508426308631897, "seed": false}, {"id": "K0778", "text": "Knowledge of enterprise information technology (IT) architecture principles and practices", "sim": 0.9012953042984009, "seed": false}, {"id": "K0870", "text": "Knowledge of enterprise architecture (EA) reference models and frameworks", "sim": 0.8217952847480774, "seed": false}, {"id": "K0871", "text": "Knowledge of enterprise architecture (EA) principles and practices", "sim": 0.8738682866096497, "seed": false}, {"id": "K1074", "text": "Knowledge of software asset management principles and practices", "sim": 0.7608667016029358, "seed": false}, {"id": "K1156", "text": "Knowledge of enterprise cybersecurity architecture", "sim": 0.9707474112510681, "seed": false}, {"id": "T0937", "text": "Determine the placement of a system within the enterprise architecture", "sim": 0.6747717261314392, "seed": false}, {"id": "T1910", "text": "Identify common controls available for inheritance by organizational systems", "sim": 0.6603492498397827, "seed": false}];
+const svg = document.getElementById('c');
+const W = window.innerWidth, H = window.innerHeight, cx=W/2, cy=H/2;
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+const info = document.getElementById('info');
+const seed = data.find(d=>d.seed);
+const members = data.filter(d=>!d.seed).sort((a,b)=>b.sim-a.sim);
+const maxR = Math.min(W,H)*0.46, minR = Math.min(W,H)*0.12;
+// similarity range for color/length
+const sims = members.map(m=>m.sim);
+const lo = Math.min(...sims), hi = Math.max(...sims);
+const norm = s => (hi>lo)?(s-lo)/(hi-lo):1;
+function color(s){const t=norm(s);const r=Math.round(220-180*t),g=Math.round(80+90*t),b=Math.round(80+100*t);return `rgb(${r},${g},${b})`;}
+let edgesHTML='', nodesHTML='';
+members.forEach((m,i)=>{
+  const ang = (i/members.length)*2*Math.PI - Math.PI/2;
+  const rad = maxR - (maxR-minR)*norm(m.sim);     // higher sim -> closer to center
+  const x = cx + rad*Math.cos(ang), y = cy + rad*Math.sin(ang);
+  m._x=x; m._y=y;
+  edgesHTML += `<line class="edge" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${color(m.sim)}" stroke-width="${0.6+2.2*norm(m.sim)}"/>`;
+});
+members.forEach(m=>{
+  nodesHTML += `<g class="node"><circle cx="${m._x}" cy="${m._y}" r="${4+5*norm(m.sim)}" fill="${color(m.sim)}"
+     data-t="${encodeURIComponent(m.text)}" data-i="${m.id}" data-s="${m.sim.toFixed(3)}"></circle></g>`;
+});
+// seed in center
+nodesHTML += `<g class="node"><circle cx="${cx}" cy="${cy}" r="13" fill="#1f77b4"
+   data-t="${encodeURIComponent(seed.text)}" data-i="${seed.id}" data-s="1.000"></circle>
+   <text x="${cx+15}" y="${cy+4}">${seed.id}</text></g>`;
+svg.innerHTML = edgesHTML + nodesHTML;
+svg.querySelectorAll('circle').forEach(c=>{
+  c.addEventListener('mouseenter',e=>{
+    info.style.display='block';
+    info.innerHTML = `<b>${c.dataset.i}</b> (sim ${c.dataset.s})<br>${decodeURIComponent(c.dataset.t)}`;
+  });
+  c.addEventListener('mouseleave',()=>{info.style.display='none';});
+});
+</script></body></html>

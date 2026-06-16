@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+ body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fff}
+ #info{position:fixed;top:8px;left:8px;max-width:46%;background:#111;color:#fff;
+   padding:8px 10px;border-radius:6px;font-size:12px;line-height:1.35;opacity:.94;display:none}
+ #title{position:fixed;top:8px;right:8px;background:#1f77b4;color:#fff;padding:6px 10px;
+   border-radius:6px;font-size:13px;font-weight:600}
+ svg{width:100vw;height:100vh;display:block}
+ .edge{stroke-opacity:.45}
+ .node circle{cursor:pointer;stroke:#fff;stroke-width:1.2}
+ .node text{font-size:9px;fill:#333;pointer-events:none}
+</style></head><body>
+<div id="title">K0682 &mdash; 50 attached</div>
+<div id="info"></div>
+<svg id="c"></svg>
+<script>
+const data = [{"id": "K0682", "text": "Knowledge of cybersecurity threats", "sim": 1.0, "seed": true}, {"id": "K0638", "text": "Translate collection requests for discipline-specific collection requirements", "sim": 0.8302372097969055, "seed": false}, {"id": "K0640", "text": "Identify opportunities to improve collection management efficiency and effectiveness", "sim": 0.8823822140693665, "seed": false}, {"id": "K0652", "text": "Identify metadata events", "sim": 0.6918442249298096, "seed": false}, {"id": "K0673", "text": "Communicate critical or time-sensitive information", "sim": 0.7647007703781128, "seed": false}, {"id": "K1083", "text": "Prosecute cybercrimes and fraud committed against people and property", "sim": 0.8556842803955078, "seed": false}, {"id": "K1133", "text": "Knowledge of cybersecurity engineering", "sim": 0.8945766091346741, "seed": false}, {"id": "K1184", "text": "Knowledge of organizational cybersecurity workforce requirements", "sim": 0.8571475744247437, "seed": false}, {"id": "S0380", "text": "Skill in facilitating cybersecurity awareness briefings", "sim": 0.8225828409194946, "seed": false}, {"id": "T1009", "text": "Create a cybersecurity awareness program", "sim": 0.7278716564178467, "seed": false}, {"id": "T1245", "text": "Oversee the cybersecurity training and awareness program", "sim": 0.70500248670578, "seed": false}, {"id": "T1295", "text": "Provide cybersecurity awareness and training", "sim": 0.7546098232269287, "seed": false}, {"id": "T1335", "text": "Promote cybersecurity awareness to management", "sim": 0.7692569494247437, "seed": false}, {"id": "T1436", "text": "Acquire adequate funding for cybersecurity training", "sim": 0.671772301197052, "seed": false}, {"id": "T1468", "text": "Establish organizational cybersecurity career pathways", "sim": 0.6970512866973877, "seed": false}, {"id": "T1552", "text": "Identify cyber workforce planning and management issues", "sim": 0.7136987447738647, "seed": false}, {"id": "T1553", "text": "Address cyber workforce planning and management issues", "sim": 0.682537853717804, "seed": false}, {"id": "T1601", "text": "Advise stakeholders on enterprise cybersecurity risk management", "sim": 0.7342962622642517, "seed": false}, {"id": "T1862", "text": "Establish cybersecurity risk assessment processes", "sim": 0.7557975053787231, "seed": false}, {"id": "T1906", "text": "Establish a cybersecurity risk management program", "sim": 0.6871138215065002, "seed": false}, {"id": "K1131", "text": "Knowledge of cyber defense monitoring tools", "sim": 0.8263295888900757, "seed": false}, {"id": "K1244", "text": "Knowledge of cybersecurity tools and techniques", "sim": 0.9119631052017212, "seed": false}, {"id": "K1258", "text": "Knowledge of insider threat tactics", "sim": 0.7994745969772339, "seed": false}, {"id": "T0164", "text": "Perform cyber defense trend analysis and reporting", "sim": 0.676070511341095, "seed": false}, {"id": "T1062", "text": "Contribute insider threat expertise to organizational cybersecurity awareness program", "sim": 0.7234193086624146, "seed": false}, {"id": "T1349", "text": "Communicate cybersecurity attacks and intrusions alerts", "sim": 0.7072803974151611, "seed": false}, {"id": "T1490", "text": "Prepare cyber defense toolkits", "sim": 0.7034976482391357, "seed": false}, {"id": "T1555", "text": "Implement cyber defense tools", "sim": 0.6811670660972595, "seed": false}, {"id": "T1617", "text": "Prepare cyber defense reports", "sim": 0.6830344796180725, "seed": false}, {"id": "T1990", "text": "Conduct cybersecurity insider threat inquiries", "sim": 0.695892333984375, "seed": false}, {"id": "K1110", "text": "Knowledge of acquisition cybersecurity requirements", "sim": 0.85207200050354, "seed": false}, {"id": "T1128", "text": "Design cybersecurity or cybersecurity-enabled products", "sim": 0.7014705538749695, "seed": false}, {"id": "T1129", "text": "Develop cybersecurity or cybersecurity-enabled products", "sim": 0.6898061633110046, "seed": false}, {"id": "T1163", "text": "Develop cybersecurity countermeasures for systems and applications", "sim": 0.7443345189094543, "seed": false}, {"id": "T1206", "text": "Recommend cybersecurity or cybersecurity-enabled products for use within a system", "sim": 0.6817507743835449, "seed": false}, {"id": "T1283", "text": "Develop cybersecurity use cases", "sim": 0.7115302681922913, "seed": false}, {"id": "T1378", "text": "Identify cybersecurity solutions tools and technologies", "sim": 0.7368912696838379, "seed": false}, {"id": "T1379", "text": "Design cybersecurity tools and technologies", "sim": 0.7132002115249634, "seed": false}, {"id": "T1380", "text": "Develop cybersecurity tools and technologies", "sim": 0.6993712782859802, "seed": false}, {"id": "T1628", "text": "Design cybersecurity management functions", "sim": 0.6911608576774597, "seed": false}, {"id": "T1212", "text": "Implement cybersecurity countermeasures for systems and applications", "sim": 0.7537412643432617, "seed": false}, {"id": "T1727", "text": "Develop cyber intelligence collection and production requirements", "sim": 0.6621589660644531, "seed": false}, {"id": "K0944", "text": "Analyze cybersecurity threats for counter intelligence or criminal activity", "sim": 0.7628225684165955, "seed": false}, {"id": "K1137", "text": "Knowledge of cybersecurity requirements", "sim": 0.9171922206878662, "seed": false}, {"id": "T1265", "text": "Develop a cybersecurity risk management plan", "sim": 0.7362090349197388, "seed": false}, {"id": "K0844", "text": "Knowledge of cyber attack stages", "sim": 0.8368593454360962, "seed": false}, {"id": "S0718", "text": "Skill in identifying cybersecurity threats", "sim": 0.8852512836456299, "seed": false}, {"id": "K0818", "text": "Knowledge of new and emerging cybersecurity risks", "sim": 0.9094642400741577, "seed": false}, {"id": "K0691", "text": "Knowledge of cyber defense tools and techniques", "sim": 0.8761723041534424, "seed": false}, {"id": "K0969", "text": "Knowledge of cyber-attack tools and techniques", "sim": 0.855761706829071, "seed": false}, {"id": "K1135", "text": "Knowledge of cybersecurity objectives", "sim": 0.9160068035125732, "seed": false}];
+const svg = document.getElementById('c');
+const W = window.innerWidth, H = window.innerHeight, cx=W/2, cy=H/2;
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+const info = document.getElementById('info');
+const seed = data.find(d=>d.seed);
+const members = data.filter(d=>!d.seed).sort((a,b)=>b.sim-a.sim);
+const maxR = Math.min(W,H)*0.46, minR = Math.min(W,H)*0.12;
+// similarity range for color/length
+const sims = members.map(m=>m.sim);
+const lo = Math.min(...sims), hi = Math.max(...sims);
+const norm = s => (hi>lo)?(s-lo)/(hi-lo):1;
+function color(s){const t=norm(s);const r=Math.round(220-180*t),g=Math.round(80+90*t),b=Math.round(80+100*t);return `rgb(${r},${g},${b})`;}
+let edgesHTML='', nodesHTML='';
+members.forEach((m,i)=>{
+  const ang = (i/members.length)*2*Math.PI - Math.PI/2;
+  const rad = maxR - (maxR-minR)*norm(m.sim);     // higher sim -> closer to center
+  const x = cx + rad*Math.cos(ang), y = cy + rad*Math.sin(ang);
+  m._x=x; m._y=y;
+  edgesHTML += `<line class="edge" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${color(m.sim)}" stroke-width="${0.6+2.2*norm(m.sim)}"/>`;
+});
+members.forEach(m=>{
+  nodesHTML += `<g class="node"><circle cx="${m._x}" cy="${m._y}" r="${4+5*norm(m.sim)}" fill="${color(m.sim)}"
+     data-t="${encodeURIComponent(m.text)}" data-i="${m.id}" data-s="${m.sim.toFixed(3)}"></circle></g>`;
+});
+// seed in center
+nodesHTML += `<g class="node"><circle cx="${cx}" cy="${cy}" r="13" fill="#1f77b4"
+   data-t="${encodeURIComponent(seed.text)}" data-i="${seed.id}" data-s="1.000"></circle>
+   <text x="${cx+15}" y="${cy+4}">${seed.id}</text></g>`;
+svg.innerHTML = edgesHTML + nodesHTML;
+svg.querySelectorAll('circle').forEach(c=>{
+  c.addEventListener('mouseenter',e=>{
+    info.style.display='block';
+    info.innerHTML = `<b>${c.dataset.i}</b> (sim ${c.dataset.s})<br>${decodeURIComponent(c.dataset.t)}`;
+  });
+  c.addEventListener('mouseleave',()=>{info.style.display='none';});
+});
+</script></body></html>
